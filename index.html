@@ -60,8 +60,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 <form id="f">
 <input type="text" id="addr" aria-label="記録のアドレス" placeholder="記録のアドレス(base58)" autocomplete="off" spellcheck="false">
 <button type="submit">確かめる</button>
-<button type="button" class="pick" data-a="BGucUKwHXuM4veagnM3fvBXcjx5DMUpyeiP8JDjEJM1o">例: 会社の鍵</button>
-<button type="button" class="pick" data-a="246MaTuNLuo1fjuCpbLqufHitkDtN8AB1qujKTqBE1Xg">例: Squads の vault</button>
+<button type="button" class="pick" data-a="DS59A8mitNnRACisszwJerSRDEHncn1yx4P4cL3upAec">例: 会社の鍵</button>
+<button type="button" class="pick" data-a="HW6jGshmwdgiEWBmkE52GFAiAWpjUpM6noy89dkn6edd">例: Squads の vault</button>
 </form>
 <p class="small" id="status"></p>
 </header>
@@ -74,19 +74,19 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 <div class="panel"><h2>明細の照合(開示を受けた人)</h2>
 <p class="small">試すとき: devnet の例の開示ファイル <a href="samples/disclosure-company.json">会社の鍵</a> · <a href="samples/disclosure-vault.json">Squads の vault</a>(保存してから置く)</p>
 <label class="drop" id="drop"><input type="file" id="file" accept=".json,application/json">会社から受け取った <code>disclosure.json</code> をここに置く(このブラウザの中だけで計算します)</label>
-<div id="rows"><p class="small">証明は明細そのものを公開せず、明細のハッシュだけを記録しています。開示ファイルの行からハッシュを計算し直し、記録と一致すれば、その明細が証明されたものです。</p></div>
+<div id="rows"><p class="small">証明は明細そのものを公開せず、明細のハッシュだけを記録しています。開示ファイルの行からハッシュを計算し直し、記録と一致すれば、その明細が証明に使われたものです。</p></div>
 </div>
 </div>
 <p class="small" style="margin-top:30px">記録の中身: 支払い元のアドレス <code id="owner"></code> · ミント <code id="mint"></code> · 証明のプログラム(vkey) <code id="vkey"></code></p>
 </section>
-<p class="small" style="margin-top:40px">試作(2026-12-19)。devnet の公開 RPC <code>api.devnet.solana.com</code> だけを読みます。記録の作り方と限界: 会社が出した入金の範囲までを証明し、出さなかった受け取りから払った分は含まれません。</p>
+<p class="small" style="margin-top:40px">試作(2026-12-19)。devnet の公開 RPC <code>api.devnet.solana.com</code> だけを読みます。記録の作り方と限界: 会社が出した入金の範囲までを証明し、出さなかった受け取りから払った分は含まれません。明細の各支払いは、木にある UTXO と金額の釣り合いまでを確かめています。その UTXO を実際に作った取引との結び付けはまだありません(レビューで判明、塞ぎ方を検討中)。</p>
 </main>
 <script>
 {
 const RPC='https://api.devnet.solana.com';
 const PROGRAM='2EAt5wrJ1RF27GL1GXEz9sN3Rqv1J9FmmwTVum6a8doW';
 const GUEST_VKEY='002f40d1c1e44e19c250d994d25f7e9bcbb0240ad0982ee1376b13a6dd05f222';
-const MAGIC='PBATT003', PV=260;
+const MAGIC='PBATT004', PV=260;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const A='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
@@ -125,7 +125,7 @@ async function load(addr){
 function render(now,bt){
   const c=cur;
   const when=bt?new Date(bt*1000).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
-  $('head').textContent=c.slot?`${c.count} 件、合計 ${amu(c.total)} を秘密に支払い。${when} の時点で漏れなし`:`${c.count} 件、合計 ${amu(c.total)} を秘密に支払い(照合待ち)`;
+  $('head').textContent=c.slot?`${c.count} 件、合計 ${amu(c.total)} を秘密に支払い。${when} の時点で残りは未使用`:`${c.count} 件、合計 ${amu(c.total)} を秘密に支払い(照合待ち)`;
   $('lede').textContent=c.slot?`始めの残高 ${amt(c.open)} から払い、残りは ${amt(c.close)}。金額と相手は公開されていません。チェーン上の木との照合は ${bt?new Date(bt*1000).toLocaleString('ja-JP'):'slot '+c.slot} に済んでいます。`:'証明は記録済みですが、チェーン上の木との照合はまだ送られていません。';
   const figs=[[amt(c.open),'始めの残高(会社が出した入金・受け取り)',unit],[amt(c.total),`支払いの合計(${c.count} 件)`,unit],[amt(c.close),'残り',unit],[c.incl+' / '+c.ncl,'木で確かめた UTXO / 未使用の残り','']];
   $('figs').innerHTML=figs.map(([b,s,u])=>`<div class="fig"><b>${esc(b)}<small> ${esc(u)}</small></b><span>${esc(s)}</span></div>`).join('');
@@ -165,7 +165,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();const a=$('addr').value.
 document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{$('addr').value=b.dataset.a;load(b.dataset.a)}));
 $('file').addEventListener('change',e=>{const f=e.target.files[0];if(f)disclose(f)});
 const dz=$('drop');dz.addEventListener('dragover',e=>e.preventDefault());dz.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f)disclose(f)});
-const start=location.hash.slice(1)||'BGucUKwHXuM4veagnM3fvBXcjx5DMUpyeiP8JDjEJM1o';$('addr').value=start;load(start);
+const start=location.hash.slice(1)||'DS59A8mitNnRACisszwJerSRDEHncn1yx4P4cL3upAec';$('addr').value=start;load(start);
 }
 </script>
 </body>

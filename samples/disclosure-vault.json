@@ -1,7 +1,7 @@
 {
   "kind": "private-books disclosure v3",
   "owner": "2gzwysyLSs2zFXBXopWUPFAfQLsnznTPiwQjkAmT2npi",
-  "rows_hash": "b62a4ac862af88045f55ba25c4c223f8a1aa93558302950993c3b01e0d3c450a",
+  "rows_hash": "24ba8844d4cd76568c3304421e933a2c6b526366287b9f698695996d3f3a95d8",
   "rows": [
     {
       "name": "erin",
@@ -10,6 +10,15 @@
       "amount": "250000000",
       "nullifier": "25d9f3a49d708d45a235b4fa98b3899d20ab9bad523028494cf877d8e30ef772",
       "utxo_hash": "17ec38c2b1d179dab438ab4b8f9d700804f9c1457ad8475527f85fba99ba108a",
+      "recipient_owner_hash": "108f07c15b6f34ba966eea5e55c89585c67872719fb6e9ae0384e60679e2716c"
+    },
+    {
+      "name": "erin",
+      "tx": "5D1vR7TGXdRieF4NTQS8m7YJUYsu3j5M61WWEzyNjScxkkH4KfdTFk3bkpcdACisWwm3wQz5vuZJDn2Vx54WEvQh",
+      "slot": 534623519,
+      "amount": "100000000",
+      "nullifier": "2813fe46a63ee0bd1c379df4ceaf07698101a3693d21d68af5656988782a2c3d",
+      "utxo_hash": "20355443bb6a92a6280333f5652af9305749c8e7460a2d54fcdbc64038723d89",
       "recipient_owner_hash": "108f07c15b6f34ba966eea5e55c89585c67872719fb6e9ae0384e60679e2716c"
     }
   ]
