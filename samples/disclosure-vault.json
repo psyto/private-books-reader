@@ -1,5 +1,5 @@
 {
-  "kind": "private-books disclosure v3",
+  "kind": "private-books disclosure v4",
   "owner": "2gzwysyLSs2zFXBXopWUPFAfQLsnznTPiwQjkAmT2npi",
   "rows_hash": "24ba8844d4cd76568c3304421e933a2c6b526366287b9f698695996d3f3a95d8",
   "rows": [
@@ -20,6 +20,16 @@
       "nullifier": "2813fe46a63ee0bd1c379df4ceaf07698101a3693d21d68af5656988782a2c3d",
       "utxo_hash": "20355443bb6a92a6280333f5652af9305749c8e7460a2d54fcdbc64038723d89",
       "recipient_owner_hash": "108f07c15b6f34ba966eea5e55c89585c67872719fb6e9ae0384e60679e2716c"
+    }
+  ],
+  "txs": [
+    {
+      "tx": "ugxG5QRXWb73VaCqLMcbEEUEwgwWbkzso1kWLijDLLnSm74qugFSdMFhPdVQLkFuotzBCcofSiuCD5Di4kE6evN",
+      "ix_hash": "47f40ea68cd8942b1a7a01cbd96179b087019850aa5c38fc6cd87ae8c40579da"
+    },
+    {
+      "tx": "5D1vR7TGXdRieF4NTQS8m7YJUYsu3j5M61WWEzyNjScxkkH4KfdTFk3bkpcdACisWwm3wQz5vuZJDn2Vx54WEvQh",
+      "ix_hash": "177c11db8e37fd54bf210b12d236988cfb3bdfba860b333b7d48a22664e188de"
     }
   ]
 }

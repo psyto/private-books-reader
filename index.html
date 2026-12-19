@@ -60,8 +60,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 <form id="f">
 <input type="text" id="addr" aria-label="記録のアドレス" placeholder="記録のアドレス(base58)" autocomplete="off" spellcheck="false">
 <button type="submit">確かめる</button>
-<button type="button" class="pick" data-a="DS59A8mitNnRACisszwJerSRDEHncn1yx4P4cL3upAec">例: 会社の鍵</button>
-<button type="button" class="pick" data-a="HW6jGshmwdgiEWBmkE52GFAiAWpjUpM6noy89dkn6edd">例: Squads の vault</button>
+<button type="button" class="pick" data-a="EQYnU2EdEhgmyPv29L5Cq4WWsKpZgiRVCjJBYDFL5XaR">例: 会社の鍵</button>
+<button type="button" class="pick" data-a="5c5S5cvPguz71TFfQc5jEv1XQt7cenBgMm2YkNYvDXaE">例: Squads の vault</button>
 </form>
 <p class="small" id="status"></p>
 </header>
@@ -79,24 +79,28 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 </div>
 <p class="small" style="margin-top:30px">記録の中身: 支払い元のアドレス <code id="owner"></code> · ミント <code id="mint"></code> · 証明のプログラム(vkey) <code id="vkey"></code></p>
 </section>
-<p class="small" style="margin-top:40px">試作(2026-12-19)。devnet の公開 RPC <code>api.devnet.solana.com</code> だけを読みます。記録の作り方と限界: 会社が出した入金の範囲までを証明し、出さなかった受け取りから払った分は含まれません。明細の各支払いは、木にある UTXO と金額の釣り合いまでを確かめています。その UTXO を実際に作った取引との結び付けはまだありません(レビューで判明、塞ぎ方を検討中)。</p>
+<p class="small" style="margin-top:40px">試作(2026-12-19)。devnet の公開 RPC <code>api.devnet.solana.com</code> だけを読みます。記録の作り方と限界: 会社が出した入金の範囲までを証明し、出さなかった受け取りから払った分は含まれません。明細が実際の取引から作られたことは、開示ファイルを入れたときに、この画面がチェーンの取引と照合して確かめます。</p>
 </main>
 <script>
 {
 const RPC='https://api.devnet.solana.com';
 const PROGRAM='2EAt5wrJ1RF27GL1GXEz9sN3Rqv1J9FmmwTVum6a8doW';
-const GUEST_VKEY='002f40d1c1e44e19c250d994d25f7e9bcbb0240ad0982ee1376b13a6dd05f222';
-const MAGIC='PBATT004', PV=260;
+const GUEST_VKEY='00de58aea801023edae2391c7f9716264c9150dcb42865daf52c73f69c6a7e5a';
+const MAGIC='PBATT005', PV=294;
+const SPP='ring1GaLCuJnkUMVkX2JeZLTTX17wKsV4fZmPVzXANW', TRANSACT=16;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const A='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+const unb58=s=>{let n=0n;for(const c of s){const i=A.indexOf(c);if(i<0)throw new Error('base58');n=n*58n+BigInt(i)}const o=[];while(n>0n){o.unshift(Number(n%256n));n/=256n}for(const c of s){if(c!=='1')break;o.unshift(0)}return Uint8Array.from(o)};
+const sha=async b=>new Uint8Array(await crypto.subtle.digest('SHA-256',b));
+const cat=xs=>{const a=new Uint8Array(xs.reduce((s,x)=>s+x.length,0));let o=0;for(const x of xs){a.set(x,o);o+=x.length}return a};
 const b58=b=>{let n=0n;for(const x of b)n=n*256n+BigInt(x);let s='';while(n>0n){s=A[Number(n%58n)]+s;n/=58n}for(const x of b){if(x)break;s='1'+s}return s};
 const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
 const unhex=h=>Uint8Array.from(h.match(/../g).map(x=>parseInt(x,16)));
 const be=(b,i,n)=>{let v=0n;for(let k=0;k<n;k++)v=v*256n+BigInt(b[i+k]);return v};
 const le=(b,i,n)=>{let v=0n;for(let k=n-1;k>=0;k--)v=v*256n+BigInt(b[i+k]);return v};
 const rpc=async(method,params)=>{const r=await fetch(RPC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});const j=await r.json();if(j.error)throw new Error(j.error.message);return j.result};
-let dec=6,cur=null;const ROWS0=$('rows').innerHTML;
+let dec=6,cur=null,run=0;const ROWS0=$('rows').innerHTML;
 let unit='';
 const KNOWN={'GuCerco5sdWuGtT36xMQJ5Z8hhZe1VjsvvpYGoH6nndH':'試験 USDC'};
 const amt=v=>{const d=10n**BigInt(dec);const w=v/d,f=(v%d).toString().padStart(dec,'0').replace(/0+$/,'');return w.toLocaleString('ja-JP')+(f?'.'+f.padEnd(2,'0'):'.00')};
@@ -104,15 +108,16 @@ const amu=v=>amt(v)+' '+unit;
 const check=(ok,t,s)=>`<li><span class="mk ${ok===null?'wait':ok?'':'no'}">${ok===null?'…':ok?'✓':'✗'}</span><div>${t}${s?`<div class="small">${s}</div>`:''}</div></li>`;
 
 async function load(addr){
+  run++;
   $('status').textContent='devnet を読んでいます…';$('out').hidden=true;
   try{
     const acc=await rpc('getAccountInfo',[addr,{encoding:'base64'}]);
     if(!acc.value)throw new Error('その記録はありません');
     const d=Uint8Array.from(atob(acc.value.data[0]),c=>c.charCodeAt(0));
     const magic=new TextDecoder().decode(d.slice(0,8));
-    if(acc.value.owner!==PROGRAM||magic!==MAGIC||d.length!==8+32+PV+8)throw new Error('private-books v3 の記録ではありません');
+    if(acc.value.owner!==PROGRAM||magic!==MAGIC||d.length!==8+32+PV+8)throw new Error('private-books の今の版(v4)の記録ではありません');
     const vkey=hex(d.slice(8,40)),pv=d.slice(40,40+PV),slot=le(d,40+PV,8);
-    cur={owner:b58(pv.slice(1,33)),mint:b58(pv.slice(98,130)),tree:Number(be(pv,130,2)),open:be(pv,132,8),count:Number(be(pv,140,4)),total:be(pv,144,8),close:be(pv,152,8),incl:Number(be(pv,160,2)),ncl:Number(be(pv,194,2)),rows:hex(pv.slice(228,260)),vkey,slot};
+    cur={owner:b58(pv.slice(1,33)),mint:b58(pv.slice(98,130)),tree:Number(be(pv,130,2)),open:be(pv,132,8),count:Number(be(pv,140,4)),total:be(pv,144,8),close:be(pv,152,8),incl:Number(be(pv,160,2)),ncl:Number(be(pv,194,2)),rows:hex(pv.slice(228,260)),txn:Number(be(pv,260,2)),txh:hex(pv.slice(262,294)),vkey,slot};
     try{const m=await rpc('getAccountInfo',[cur.mint,{encoding:'jsonParsed'}]);dec=m.value?.data?.parsed?.info?.decimals??6}catch{dec=6}
     unit=KNOWN[cur.mint]||'トークン';
     const [now,bt]=await Promise.all([rpc('getSlot',[]),slot?rpc('getBlockTime',[Number(slot)]).catch(()=>null):null]);
@@ -139,25 +144,61 @@ function render(now,bt){
     check(c.slot?true:null,'証明が頼った UTXO はすべて Rings の木にある',`${c.incl} 個を包含証明で確認`),
     check(c.slot?true:null,'残りの UTXO はまだ使われていない(これより後の支払いはない)',c.slot?`照合は slot ${c.slot}、いまから ${age.toLocaleString()} slot(約 ${Math.round(age*0.4/60).toLocaleString()} 分)前。その後に払うと、次の照合が通りません。`:'照合待ち'),
     check(c.slot?true:null,'証明の鍵は、支払い元が登録簿に出した鍵と同じだ','Rings の user registry の記録と照合'),
-  ].join('');
+  ].join('')+`<li id="txcheck">${check(null,`証明の取引 ${c.txn} 件は、チェーン上の Rings の取引そのものだ`,'開示ファイルを入れると、各取引をチェーンから読んで照合します').slice(4,-5)}</li>`;
   $('owner').textContent=c.owner;$('mint').textContent=c.mint;$('vkey').textContent=c.vkey;
   $('rows').innerHTML=ROWS0;$('file').value='';
+}
+
+// Each transaction the proof walked, read from the chain: the shielded pool's transact instruction
+// data, hashed here. The proof committed the same hashes, so a story made from other leaves fails.
+async function matchTxs(list){
+  const hs=[];
+  for(const t of list){
+    let tx=null;
+    // The public RPC limits bursts: space the reads and retry with a longer wait each time.
+    for(let k=0;k<7&&!tx;k++){if(k||hs.length)await new Promise(r=>setTimeout(r,k?1000*k:300));tx=await rpc('getTransaction',[t.tx,{encoding:'json',maxSupportedTransactionVersion:1,commitment:'finalized'}]).catch(()=>null)}
+    if(!tx)throw new Error(`取引 ${t.tx.slice(0,8)}… を読めません`);
+    if(tx.meta.err)throw new Error(`取引 ${t.tx.slice(0,8)}… は失敗しています`);
+    const keys=[...tx.transaction.message.accountKeys,...(tx.meta.loadedAddresses?.writable||[]),...(tx.meta.loadedAddresses?.readonly||[])];
+    const ixs=[...tx.transaction.message.instructions,...(tx.meta.innerInstructions||[]).flatMap(g=>g.instructions)];
+    const found=[];
+    for(const ix of ixs){if(keys[ix.programIdIndex]!==SPP)continue;const d=unb58(ix.data);if(d[0]===TRANSACT)found.push(hex(await sha(d)))}
+    const h=found.find(x=>x===t.ix_hash)??found[0];
+    if(!h)throw new Error(`取引 ${t.tx.slice(0,8)}… に Rings の送金がありません`);
+    hs.push(h);
+  }
+  return {n:hs.length,h:hex(await sha(cat(hs.map(unhex))))};
 }
 
 async function disclose(file){
   if(!cur)return;
   try{
+    const me=++run;
     const j=JSON.parse(await file.text());
+    // The rows hash commits each amount as 8 bytes: an amount outside u64 would hash like a smaller one.
+    const H32=/^[0-9a-f]{64}$/;
+    for(const r of j.rows){
+      if(!/^[0-9]+$/.test(String(r.amount))||BigInt(r.amount)>=2n**64n)throw new Error('金額が範囲外です');
+      if(![r.nullifier,r.utxo_hash,r.recipient_owner_hash].every(x=>H32.test(String(x))))throw new Error('ハッシュの形が正しくありません');
+    }
+    const tc=$('txcheck');
+    tc.innerHTML=check(null,`証明の取引 ${cur.txn} 件は、チェーン上の Rings の取引そのものだ`,'チェーンから読んでいます…').slice(4,-5);
+    matchTxs(j.txs||[]).then(m=>{
+      if(me!==run)return;
+      const ok=m.n===cur.txn&&m.h===cur.txh;
+      tc.innerHTML=check(ok,`証明の取引 ${cur.txn} 件は、チェーン上の Rings の取引そのものだ`,ok?`${m.n} 件をチェーンから読み、送金の中身のハッシュが証明と一致。明細は実際に起きた取引から作られています。`:'チェーン上の取引と一致しません。この明細は実際の取引から作られたものではありません。').slice(4,-5);
+    }).catch(e=>{if(me!==run)return;tc.innerHTML=check(false,`証明の取引 ${cur.txn} 件は、チェーン上の Rings の取引そのものだ`,esc(e.message)).slice(4,-5)});
     const parts=[];
     for(const r of j.rows){const a=new Uint8Array(8);let v=BigInt(r.amount);for(let k=7;k>=0;k--){a[k]=Number(v&255n);v>>=8n}parts.push(unhex(r.nullifier),unhex(r.utxo_hash),unhex(r.recipient_owner_hash),a)}
     const all=new Uint8Array(parts.reduce((s,x)=>s+x.length,0));let o=0;for(const x of parts){all.set(x,o);o+=x.length}
     const h=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',all)));
-    const ok=h===cur.rows&&j.owner===cur.owner;
     const sum=j.rows.reduce((s,r)=>s+BigInt(r.amount),0n);
+    const ok=h===cur.rows&&j.owner===cur.owner&&j.rows.length===cur.count&&sum===cur.total;
+    const matched=new Set((j.txs||[]).map(t=>t.tx));
     const st=await rpc('getSignatureStatuses',[j.rows.map(r=>r.tx),{searchTransactionHistory:true}]).catch(()=>null);
     $('rows').innerHTML=`<p class="${ok?'':'err'}">${ok?`✓ この ${j.rows.length} 行は証明された明細と一致します(合計 ${esc(amt(sum))})。`:'✗ 記録の明細ハッシュと一致しません。この開示ファイルは証明されたものではありません。'}</p>
-<div class="scroll"><table class="stack"><thead><tr><th>相手</th><th>金額</th><th>取引</th></tr></thead><tbody>${j.rows.map((r,i)=>{const s=st?.value?.[i];return `<tr><td>${esc(r.name)}</td><td class="n">${esc(amt(BigInt(r.amount)))}</td><td><a href="https://explorer.solana.com/tx/${esc(r.tx)}?cluster=devnet">${esc(r.tx.slice(0,8))}…</a>${s?' · 確定':''}</td></tr>`}).join('')}</tbody></table></div>
-<p class="small">明細ハッシュ <code>${esc(h)}</code></p>`;
+<div class="scroll"><table class="stack"><thead><tr><th>相手(開示ファイルの名前)</th><th>金額</th><th>取引</th></tr></thead><tbody>${j.rows.map((r,i)=>{const s=st?.value?.[i];return `<tr><td>${esc(r.name)}</td><td class="n">${esc(amt(BigInt(r.amount)))}</td><td><a href="https://explorer.solana.com/tx/${esc(r.tx)}?cluster=devnet">${esc(r.tx.slice(0,8))}…</a>${matched.has(r.tx)?' · 照合する取引':' · 照合の対象外'}${s&&!s.err&&s.confirmationStatus==='finalized'?' · 確定':''}</td></tr>`}).join('')}</tbody></table></div>
+<p class="small">明細ハッシュ <code>${esc(h)}</code>。名前は開示ファイルにある呼び名で、証明が約束するのは相手の所有者ハッシュと金額です。</p>`;
   }catch(e){$('rows').innerHTML=`<p class="err">読めませんでした: ${esc(e.message)}</p>`}
 }
 
@@ -165,7 +206,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();const a=$('addr').value.
 document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{$('addr').value=b.dataset.a;load(b.dataset.a)}));
 $('file').addEventListener('change',e=>{const f=e.target.files[0];if(f)disclose(f)});
 const dz=$('drop');dz.addEventListener('dragover',e=>e.preventDefault());dz.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f)disclose(f)});
-const start=location.hash.slice(1)||'DS59A8mitNnRACisszwJerSRDEHncn1yx4P4cL3upAec';$('addr').value=start;load(start);
+const start=location.hash.slice(1)||'EQYnU2EdEhgmyPv29L5Cq4WWsKpZgiRVCjJBYDFL5XaR';$('addr').value=start;load(start);
 }
 </script>
 </body>

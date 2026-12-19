@@ -1,5 +1,5 @@
 {
-  "kind": "private-books disclosure v3",
+  "kind": "private-books disclosure v4",
   "owner": "9VEPQJtXzVcYuspcRDE8YrZEWGNZPYeygiMnNcSg7zfC",
   "rows_hash": "b3d7513301431b48a93aedb73fac2de6af3a00614f9e17ce190b19c975798891",
   "rows": [
@@ -47,6 +47,28 @@
       "nullifier": "1b2b8c75a26c957a7cace2ac96b2a847255febd23b85a440fc146f15f2536326",
       "utxo_hash": "248bfc65bb0dfd7fa57d2fe40f8593436ce155e4fd5e26a2fa43b4caa7175f91",
       "recipient_owner_hash": "2378fbf1d8a487b41d63c9866101bf5225c119e8378d46184e9369c99e95b927"
+    }
+  ],
+  "txs": [
+    {
+      "tx": "66QbdyDrgACK1JiMJvcFwq3pTnyHqkNHsfn6fwm2qeyDbiZoQQ9t21d17RffP875Zo9gTgFJciYiSDaxV3wEcuAn",
+      "ix_hash": "61282717715c3ab231f223dae8015292f6c6f7d342638d26fe88fb2ee15b6401"
+    },
+    {
+      "tx": "2LtgJByyCEukmbaAmPs4KSaNnQknwqivc2tLMXWowwgd3n4pKfkJhwDkwt8XvuczL98x66DcvDFfoRXZkXoe1Fqa",
+      "ix_hash": "51007355f06a5f369c2327c22bced821ba6e09607c7561af23d8c2073a5f50b7"
+    },
+    {
+      "tx": "2GBXgQRXcuMVNNkGRCvinv4PbeRd1nYnXawQP3JWEwns6c9KnEneUKL7D48ibyMjJNmvdT5sq6E6PdUPirQASYmZ",
+      "ix_hash": "b13227e96096c482421a8c4caf28fb4f76214cf644c89e4b01cfa1d1fd1ed701"
+    },
+    {
+      "tx": "2DkiodicNJ1hCMvo2uo993CxSesavRKn84o11Jv1tsyhUTXSLnikkpkEMZe6PSJxPCSB9AboVgAYKp38H1VoSDPH",
+      "ix_hash": "b1e7932bf18b08b3d103205a1bbc850d10c96e76e2d7dc6444dab359938b76e5"
+    },
+    {
+      "tx": "3cHw1dRGvyhJNe6gJnDqMvhggWdCmsnL1oR1QUaB9NytibUzxUNWErd3aApF2TNeT4e7e7wLn7swM4uyg2p5KxvV",
+      "ix_hash": "b96653eacedf53f1c6501d435d3202b25edbe62080fd545b6c498c8143986a42"
     }
   ]
 }
