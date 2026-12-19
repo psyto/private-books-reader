@@ -1,0 +1,43 @@
+{
+  "kind": "private-books disclosure v3",
+  "owner": "9VEPQJtXzVcYuspcRDE8YrZEWGNZPYeygiMnNcSg7zfC",
+  "rows_hash": "b77bd5d5e6701d26beacc39990c41b6ec30049d89f621a669767343fb8bb2c7d",
+  "rows": [
+    {
+      "name": "alice",
+      "tx": "66QbdyDrgACK1JiMJvcFwq3pTnyHqkNHsfn6fwm2qeyDbiZoQQ9t21d17RffP875Zo9gTgFJciYiSDaxV3wEcuAn",
+      "slot": 534600874,
+      "amount": "1200000000",
+      "nullifier": "1fdde66bd722a6becb86f6e664df56600839f418760429c10721ae4be8954896",
+      "utxo_hash": "293884ba76ec32e7e5dc24a8d755c383dd85114be90bdac9dde0451323756d7e",
+      "recipient_owner_hash": "2524c64169c2c3e796b26288a3ae93b9496c1fc09726e591bb95ed19f0a21278"
+    },
+    {
+      "name": "bob",
+      "tx": "2LtgJByyCEukmbaAmPs4KSaNnQknwqivc2tLMXWowwgd3n4pKfkJhwDkwt8XvuczL98x66DcvDFfoRXZkXoe1Fqa",
+      "slot": 534600886,
+      "amount": "1800500000",
+      "nullifier": "0615f52c9103448a9493f8cc0f6508163f78074e0e633f5ce01d755576c10514",
+      "utxo_hash": "2d2c7b35303bcd730b0e409120ff15def209636679cf562918ad416fb6a73f84",
+      "recipient_owner_hash": "082eda04ab3065d02900581a5d052042c5de664b7a91a4d7494006d89a71c95a"
+    },
+    {
+      "name": "carol",
+      "tx": "2GBXgQRXcuMVNNkGRCvinv4PbeRd1nYnXawQP3JWEwns6c9KnEneUKL7D48ibyMjJNmvdT5sq6E6PdUPirQASYmZ",
+      "slot": 534614678,
+      "amount": "100000000",
+      "nullifier": "09916e9da121d04efc7fe6386f619710f04ab602139dccedc1930157cb811417",
+      "utxo_hash": "0efcaec77e5ccbae72486dd5847ee67d0cfb402f81211bcebf41624903a102e5",
+      "recipient_owner_hash": "2378fbf1d8a487b41d63c9866101bf5225c119e8378d46184e9369c99e95b927"
+    },
+    {
+      "name": "dave",
+      "tx": "2DkiodicNJ1hCMvo2uo993CxSesavRKn84o11Jv1tsyhUTXSLnikkpkEMZe6PSJxPCSB9AboVgAYKp38H1VoSDPH",
+      "slot": 534617384,
+      "amount": "2000000000",
+      "nullifier": "14ce45308464c8927ac63c9de8744d6c20b3f2efb416c24248dab2bbff195153",
+      "utxo_hash": "0a61c9cb57464510577ee4b415299dc1c0e19307280a210335e388763e7f1d47",
+      "recipient_owner_hash": "1dfd20236e24618c345206dcc0aba9c886793d4a7f5ae85ab05a5f667c16d68e"
+    }
+  ]
+}

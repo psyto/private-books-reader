@@ -1,0 +1,16 @@
+{
+  "kind": "private-books disclosure v3",
+  "owner": "2gzwysyLSs2zFXBXopWUPFAfQLsnznTPiwQjkAmT2npi",
+  "rows_hash": "b62a4ac862af88045f55ba25c4c223f8a1aa93558302950993c3b01e0d3c450a",
+  "rows": [
+    {
+      "name": "erin",
+      "tx": "ugxG5QRXWb73VaCqLMcbEEUEwgwWbkzso1kWLijDLLnSm74qugFSdMFhPdVQLkFuotzBCcofSiuCD5Di4kE6evN",
+      "slot": 534619090,
+      "amount": "250000000",
+      "nullifier": "25d9f3a49d708d45a235b4fa98b3899d20ab9bad523028494cf877d8e30ef772",
+      "utxo_hash": "17ec38c2b1d179dab438ab4b8f9d700804f9c1457ad8475527f85fba99ba108a",
+      "recipient_owner_hash": "108f07c15b6f34ba966eea5e55c89585c67872719fb6e9ae0384e60679e2716c"
+    }
+  ]
+}
