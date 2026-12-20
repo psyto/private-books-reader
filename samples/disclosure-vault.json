@@ -1,7 +1,7 @@
 {
   "kind": "private-books disclosure v4",
   "owner": "2gzwysyLSs2zFXBXopWUPFAfQLsnznTPiwQjkAmT2npi",
-  "rows_hash": "24ba8844d4cd76568c3304421e933a2c6b526366287b9f698695996d3f3a95d8",
+  "rows_hash": "4eb39b62751d548e3913766d85055c00b7e595f0ca1a01bc5971e11fe77c1cfe",
   "rows": [
     {
       "name": "erin",
@@ -20,6 +20,24 @@
       "nullifier": "2813fe46a63ee0bd1c379df4ceaf07698101a3693d21d68af5656988782a2c3d",
       "utxo_hash": "20355443bb6a92a6280333f5652af9305749c8e7460a2d54fcdbc64038723d89",
       "recipient_owner_hash": "108f07c15b6f34ba966eea5e55c89585c67872719fb6e9ae0384e60679e2716c"
+    },
+    {
+      "name": "erin",
+      "tx": "EN4u3GXFBT1fDh7uFbjbAnRGyGKsznoPCkZBa3hJRjU1LeTG8SnkBN5JPvR5pGJbmpxPYXM6a6SDEirXA6tGGJb",
+      "slot": 534898474,
+      "amount": "50000000",
+      "nullifier": "23abd2ddf43812fce99a83ab44282c59609906e9236b0dda38aebb036f09bcff",
+      "utxo_hash": "2689c1bf25841d5aacd963e708000b63374349ada7ee96f12563ce018822b412",
+      "recipient_owner_hash": "108f07c15b6f34ba966eea5e55c89585c67872719fb6e9ae0384e60679e2716c"
+    },
+    {
+      "name": "erin",
+      "tx": "3q4AArQobVMG8bp9CzFhXcpcTNRBGD5w4PnsZLQsCYEf2sc8X7YWDKP8NnAF8Zcc39ELhxfUTVrQDrdBrUMDdz9J",
+      "slot": 534938498,
+      "amount": "25000000",
+      "nullifier": "025f220f07e95afda1384b0511a646110004cf2f803283ecf87650384e5797a3",
+      "utxo_hash": "1fed360eceef1474d64b08f67ee17f5750aaa931568f385f8482338eefcef964",
+      "recipient_owner_hash": "108f07c15b6f34ba966eea5e55c89585c67872719fb6e9ae0384e60679e2716c"
     }
   ],
   "txs": [
@@ -30,6 +48,14 @@
     {
       "tx": "5D1vR7TGXdRieF4NTQS8m7YJUYsu3j5M61WWEzyNjScxkkH4KfdTFk3bkpcdACisWwm3wQz5vuZJDn2Vx54WEvQh",
       "ix_hash": "177c11db8e37fd54bf210b12d236988cfb3bdfba860b333b7d48a22664e188de"
+    },
+    {
+      "tx": "EN4u3GXFBT1fDh7uFbjbAnRGyGKsznoPCkZBa3hJRjU1LeTG8SnkBN5JPvR5pGJbmpxPYXM6a6SDEirXA6tGGJb",
+      "ix_hash": "769a62f0fbd2f22282c9822d4a6803d5422df1b69c14707c09ad842d69b6585a"
+    },
+    {
+      "tx": "3q4AArQobVMG8bp9CzFhXcpcTNRBGD5w4PnsZLQsCYEf2sc8X7YWDKP8NnAF8Zcc39ELhxfUTVrQDrdBrUMDdz9J",
+      "ix_hash": "72025fef10f0b69f15386ad716fce6dda3b0649d12ff6065901161667a6ab244"
     }
   ]
 }

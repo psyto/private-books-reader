@@ -1,0 +1,22 @@
+{
+  "kind": "private-books disclosure v4",
+  "owner": "9VEPQJtXzVcYuspcRDE8YrZEWGNZPYeygiMnNcSg7zfC",
+  "rows_hash": "8c5c76fa56bd83cf6ada3c74b8eb71511f1344a9d8e255406e79fd33fa621827",
+  "rows": [
+    {
+      "name": "carol",
+      "tx": "485bWfnqTWpRuHD7UsUnw6YhgxTPfVE3G3ALSk3NDjA5QHgvfZQ2NXRd3XSN9bMdMYHyabBkZdvzJQ46ERBSwn5K",
+      "slot": 534956830,
+      "amount": "10000000",
+      "nullifier": "1db7efd86893618cf7594088ab619293e3cc1404df94e619c08858f20c16f9df",
+      "utxo_hash": "0c8515113a5f3f13314740d2b0760d5f8481d1f1fd53f944a2a5614b3945f000",
+      "recipient_owner_hash": "2378fbf1d8a487b41d63c9866101bf5225c119e8378d46184e9369c99e95b927"
+    }
+  ],
+  "txs": [
+    {
+      "tx": "485bWfnqTWpRuHD7UsUnw6YhgxTPfVE3G3ALSk3NDjA5QHgvfZQ2NXRd3XSN9bMdMYHyabBkZdvzJQ46ERBSwn5K",
+      "ix_hash": "4f3078c844f07d8f11e43246c9c45195ac6138960680b2b55f66560c9bb79843"
+    }
+  ]
+}

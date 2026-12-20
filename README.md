@@ -19,23 +19,35 @@ This page is the reader's side. **Open: https://psyto.github.io/private-books-re
   pool's instruction data in it (also inside a Squads call) and compares with the record: the
   transactions the proof walked are the ones that happened.
 
-Two devnet records to try, with their disclosure files in [`samples/`](samples/):
+Devnet records to try, with their disclosure files in [`samples/`](samples/):
 
 | | record | payments |
 |---|---|---|
-| company key, two deposits, a payment spending two UTXOs | `EQYnU2EdEhgmyPv29L5Cq4WWsKpZgiRVCjJBYDFL5XaR` | 5, total 5,150.50 test USDC |
-| Squads vault (the vault pays, registers and signs through Squads) | `5c5S5cvPguz71TFfQc5jEv1XQt7cenBgMm2YkNYvDXaE` | 2, total 350.00 test USDC |
+| company key, month 1: two deposits, a payment spending two UTXOs | `4LXWpdczureAnWGcJcjDA2HibFy6Jd1docxtj1irEPpe` | 5, total 5,150.50 test USDC, 349.50 left |
+| company key, month 2: starts from month 1's remainder | `5Zv47fvcYkvWAqBP51mEAP15aCURyyXGP8rZ4DXPh4k5` | 1, total 10.00, 339.50 left |
+| Squads vault (the vault pays, registers and signs through Squads) | `8sLUmuw9eUMRJKHvaxAWXn7Xg3mMJ2kjWaPwNhpsBtH7` | 4, total 425.00 test USDC |
+
+Statements chain by period. The page walks a record's previous and next records and shows each
+period: what it started with, paid and left, and whether it starts from the previous period's
+remainder.
 
 ## What a record says
 
-Record layout (program `2EAt5wrJ1RF27GL1GXEz9sN3Rqv1J9FmmwTVum6a8doW`, devnet): `PBATT005` | guest
-vkey hash | 294 bytes of public values (ending with the count and hash of the transactions'
-instruction-data hashes) | the slot of the last on-chain check.
+Record layout (program `2EAt5wrJ1RF27GL1GXEz9sN3Rqv1J9FmmwTVum6a8doW`, devnet): `PBATT007` | guest
+vkey hash | 360 bytes of public values (ending with the count and hash of the transactions'
+instruction-data hashes, the count and hash of the carried UTXOs and the previous record) | the
+slot of the last on-chain check | the next record | the pool tree's next index at the last check
+(boundary) | the previous record's boundary (floor).
 
 - The proof was verified by the program when it was recorded, and the payer's address signed it.
 - Every transaction was read from the pool's instruction data; every output was opened with the
   payer's viewing key and its hash recomputed; spent = paid + change; no payment goes to the payer
   itself.
+- A later period was recorded only if the previous record was the same payer's, from the same
+  proof program, mint and tree, already checked, had no next record yet, and its closing UTXOs
+  are exactly this period's carried ones. The previous record then names this one as next, so a
+  period cannot branch in two. Apart from the carried UTXOs, every UTXO of a period entered the
+  tree after the previous period's check, so nothing spent earlier is counted again.
 - When the check ran, the UTXOs were in the pool's tree, the closing UTXOs were unspent, and the
   keys matched the payer's user registry record.
 - With the disclosure file's transactions matched on chain, no payment from the disclosed balance
